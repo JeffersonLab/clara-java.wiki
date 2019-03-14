@@ -50,6 +50,8 @@ plugin:
       lang: cpp
 ```
 
+**TODO:** Should this list of services be separated into sections?
+
 This frees the user to know the details about the services
 and allow them to use just their registration names
 to compose an application:
