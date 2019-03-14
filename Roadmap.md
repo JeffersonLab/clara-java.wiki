@@ -1,3 +1,5 @@
+List of features to be completed for CLARA 4.4/5.x
+
 ## Plugins/services
 
 ### Plugins should provide info file about their services
@@ -53,7 +55,7 @@ plugin:
 **TODO:** Should this list of services be separated into sections?
 
 **TODO:** If `<engine>.yaml` specification files are used,
-then what this list should contain? Paths to the spec files of each service?
+then what should this list contain? Paths to the spec files of each service?
 
 **TODO:** If we enforce a layout like single services per-folder:
 `<plugin>/services/<service>`, then the spec files can be obtained from
@@ -398,6 +400,10 @@ and adds more complexity when creating the `services.yaml` file.
 This information could be obtained automatically if each service provides
 its own `<engine>.yaml` info file with the list of supported data-types.
 
+### Multi-Loop reconstruction with DPE-side orchestration
+
+WIP
+
 ### User-defined orchestrators
 
 WIP.
@@ -407,7 +413,7 @@ WIP.
 
 ### Improve service logging
 
-WIP.
+WIP
 
 ### Use isolated classloaders to load plugin/services
 
