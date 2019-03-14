@@ -208,7 +208,117 @@ No idea if this is feasible.
 
 ## Orchestrator
 
-WIP.
+### Improve support for declaring multi-DPE applications
+
+The standard orchestrator only supports multi-DPE applications in the form of
+a DPE of each required language per node, which are automatically detected.
+
+This is, if the `data-processing` service list contains Java and C++ services,
+the orchestrator will wait until both the Java and the C++ DPE are alive in some node
+(the DPEs should have been started with a proper session)
+and then it will deploy the application in both DPEs.
+
+There should be a key to specify at which DPE a service should be running,
+instead of deducing it from its language. Something like this, probably:
+
+``` yaml
+# services.yaml
+services:
+  - name: ServiceA
+    dpe: 10.0.1.1%8888_java
+```
+
+This could be used for:
+
+- Mainly, pass an external DPE name for single services that live in their
+  own DPE independently of working node DPEs.
+
+  This could also be used to distribute an application through multiple worker nodes,
+  instead of replicating the same application on every worker node.
+
+  **TODO:** Should session be considered? Or the full DPE name is enough to
+  use the DPE even if the session does not match?
+
+  **TODO:** Should the orchestrator deploy this service or is it expected
+  to be deployed already as a long-live external service?
+
+  **TODO:** Could DPEs automatically deploy long-live services on startup?
+
+- Use several DPEs of the same language to deploy services between them,
+  instead of all services of a given language in a single DPE.
+
+  Not sure how to declare this.
+  For example, deploy *ServiceA* in Java DPE 1 and *Service B* in Java DPE 2.
+  How to identify the DPEs?
+  The orchestrator will be listening for their alive messages.
+  Should it just wait until two Java DPEs in a given node send their reports,
+  or match some kind of suffix in the session?
+  The shell should start both DPEs.
+  Should it add some specific suffix to the session or just set random ports?
+
+### Separate declaration of services and declaration of composition
+
+The standard orchestrator provides no flexibility to define the application composition.
+It takes the list of declared services from `services.yaml`
+and forms the composition as a chain of services, in the order of declaration.
+No support to set conditions or forking points or complex compositions.
+
+In order to add support to define complex applications,
+provide a new section to `services.yaml`
+where the composition can be defined explicitly:
+
+```
+# services.yaml
+application: >
+  S1 + S2 + S3;
+  if (S3 == "fast") {
+    S3 + S4 + S6;
+  } else {
+    S3 + S5 + S6;
+  }
+```
+
+This string should be a valid CLARA composition.
+
+- If a composition block is defined, then the orchestrator should not generate
+  any kind of automatic composition from the services section.
+
+  This is, for example, the *monitoring* chain should be now set explicitly
+  in the composition, along with the *data-processing* chain.
+
+- The string is not the final composition. Services placeholders should be
+  replaced with full service canonical names.
+
+- **TODO:** The service placeholders should be just the literal names,
+  or actual template placeholders like `{{ S1 }}`?
+
+### Finish specification of `services.yaml` and support `version` field.
+
+Current format for `services.yaml` supports multiple variations to declare
+services, and it lacks support to define complex applications.
+
+The specification should be formally defined and in order to use the final
+specification a `version` field should be added to the file,
+to declare which format is used (just like the Docker Compose YAML file).
+
+```
+#services.yaml
+version: 1
+...
+```
+
+If no version is declared,
+then the current in-development format should be used to parse the file
+and no new features should be allowed
+unless the version is present.
+
+### (Optionally) Stop requiring a list of data-types in the YAML file
+
+It forces the user to know more details about the services,
+and adds more complexity when creating the `services.yaml` file.
+
+This information could be obtained automatically if each service provides
+its own `<engine>.yaml` info file with the list of supported data-types.
 
 
 ## Use isolated classloaders to load plugin/services
