@@ -115,6 +115,55 @@ the first time the command is used?
 
 **TODO:** Test launching GUIs apps.
 
+### Improve displaying shell variables
+
+Shell variables are defined with a default value, or unset by default.
+Then the user can change their values,
+and the current values of all variables can be obtained with `show config`.
+
+But the current presentation is not optimal, and it should be improved.
+
+- Group variables by section.
+  Currently they are listed together by the order they were defined,
+  and it's hard to make sense of their organization or purpose.
+
+- The `run local` and `run farm` commands require different default values
+  for same core variables, which is adding a lot of confusion
+  (and it's the reason that `threads` variable for example is unset by default).
+  We really need to find a solution to this that keeps things
+  as simple as possible.
+  Main issue is overlapping of commands over same variables.
+  Maybe `run farm` should ignore `threads` and `javaMemory`.
+
+- List *unset* variables apart.
+  Showing `NO VALUE` is just confusing.
+  Try to minimize the number of unset variables by default.
+
+- Add a `show variable <variable>` (or `show config <variable>`?)
+  to display a single variable
+  (or maybe a regex matching a group of variables).
+
+- Show next to the variable if its value has been modified from the default value.
+  It can be a different color (like IntelliJ Idea configuration does)
+  or with some kind of text mark like `(*)`.
+
+- Add commands to *unset* a variable
+  or *reset* a variable to its default value.
+
+### (Optionally) Mark shell variables as advanced
+
+There should be a flag to mark a variable as advanced.
+Then the variable would not appear when the `show` command is used normally.
+This would help reducing noise when too many variables are defined.
+
+### (Optionally) Allow modifying the environment inside the shell
+
+Provide a new command to set environment variables from the shell:
+
+    clara> setenv MY_VAR 1
+
+This environment variable should be available to all commands
+that run from the shell.
 
 ### (Optionally) Support running scripts/binaries from the shell
 
@@ -127,20 +176,17 @@ Proposed syntax:
 
 **TODO:** Add each `<plugin>/bin` directory to the PATH inside the shell?
 
-### (Optionally) Allow modifying the environment inside the shell
+### (Optionally) Support more complete help output for commands
 
-Provide a new command to set environment variables from the shell:
+The current help text is too simplistic.
+Just a "summary" of what the command does.
+This could be improved with full text help like a "man page",
+with extended description of what commands do,
+the arguments, and usage examples.
+It could be read from Markdown files.
 
-    clara> setenv MY_VAR 1
-
-This environment variable should be available to all commands
-that run from the shell.
-
-### (Optionally) Mark shell variables as advanced
-
-There should be a flag to mark a variable as advanced.
-Then the variable would not appear when the `show` command is used normally.
-This would help reducing noise when too many variables are defined.
+A "workflow" main help page could also be useful
+as an overview that describes how to use the shell.
 
 
 ## Orchestrator
@@ -166,7 +212,7 @@ This classloader should only use paths related to the service/plugin:
 2. `$CLARA_HOME/plugins/<plugin>/services/<service>/lib`
 3. `$CLARA_HOME/plugins/<plugin>/services` (legacy directory)
 4. `$CLARA_HOME/plugins/<plugin>/lib`
-5. Plugin defined custom directories inside `$CLARA_HOME/plugins/plugin`.
+5. Plugin-defined custom directories inside `$CLARA_HOME/plugins/plugin`.
 6. `$CLARA_HOME/lib` (for `Engine` and `EngineData`) (*)
 
 In the case of individual services
