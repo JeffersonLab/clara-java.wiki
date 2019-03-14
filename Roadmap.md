@@ -398,8 +398,16 @@ and adds more complexity when creating the `services.yaml` file.
 This information could be obtained automatically if each service provides
 its own `<engine>.yaml` info file with the list of supported data-types.
 
+### User-defined orchestrators
+
+WIP.
+
 
 ## Internal
+
+### Improve service logging
+
+WIP.
 
 ### Use isolated classloaders to load plugin/services
 
