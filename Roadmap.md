@@ -139,6 +139,8 @@ already use an experimental version of this spec file.
 
 **TODO:** Complete the specification format.
 
+**TODO:** Supported input and output mime-types should be listed explicitly.
+
 **TODO:** The `EngineSpecification` file requires the spec file to be located
 as a resource.
 If we enforce a layout of service per-folder, `<plugin>/services/<service>`,
@@ -336,6 +338,20 @@ This could be used for:
   The shell should start both DPEs.
   Should it add some specific suffix to the session or just set random ports?
 
+- Support multiple worker DPEs but in the same node.
+  This is equivalent to multiple worker DPEs, one per node,
+  where each worker DPE contain an independent application
+  in charge of processing its own file.
+
+  It can be useful for NUMA-based machines,
+  where having a single application across all NUMA nodes in the machine
+  will just slow down everything due to constant switching between non-local nodes.
+  Instead, each NUMA node would contain its own worker DPE,
+  avoiding constant access across nodes.
+
+  > Currently the clara-shell starts a pair orchestrator+DPE for each NUMA node
+  > when running on JLab farm.
+
 ### Separate declaration of services and declaration of composition
 
 The standard orchestrator provides no flexibility to define the application composition.
@@ -396,6 +412,21 @@ unless the version is present.
 
 WIP
 
+### (Optionally) Support customization/extension of the standard orchestrator
+
+The standard orchestrator is based on CLAS reconstruction:
+loop over files, loop over events, use local or multiple nodes.
+
+Another application may want to reuse most of the orchestration,
+but configure specific steps (?).
+
+If so, the places where the orchestration can be customized should be specified,
+and the API to pass custom handlers that run on those steps should be defined.
+
+This would be a new user-defined orchestrator class,
+so there must be an easy way to run it
+instead of the developer figuring out the proper classpath and initialization steps.
+
 ### (Optionally) Stop requiring a list of data-types in the YAML file
 
 It forces the user to know more details about the services,
@@ -406,8 +437,46 @@ its own `<engine>.yaml` info file with the list of supported data-types.
 
 ### User-defined orchestrators
 
-WIP.
+The orchestrator API is too low level to quickly design orchestration of
+services.
 
+- There must be a new layer of high level patterns
+  to reduce the amount of boilerplate code required to do common tasks,
+  like defining and deploying an application,
+  or retrying failed requests through the network.
+
+- It's not simple to create the script
+  that starts the orchestrator from the command line.
+  Some extra environment variables must be considered,
+  the proper classpath as expected by CLARA should be set,
+  the right JRE should be selected (when distributed with CLARA), etc.
+
+  A better option is that CLARA provides a wrapper script
+  that will set up everything correctly,
+  and only requires what orchestrator to start.
+
+  Potentially:
+
+  ``` console
+  $ run-orchestrator <orchestrator>
+  $ run-orchestrator <orchestrator> <args>
+  $ run-orchestrator -p <plugin> <orchestrator>
+  ```
+
+  This command could be run directly from the command line,
+  or the orchestrator developer could add that command
+  to a simple script with a descriptive name.
+
+  **TODO:** List the orchestrators in the plugin `info.yaml` file,
+  so the wrapper could receive just the name?
+  Or receive the full classpath
+  (in that case the command should be inside a custom script)?
+
+  **TODO:** What about non-plugin single orchestrator?
+  Where should they be installed? Should they have their own `info.yaml` file?
+
+  **TODO:** Should orchestrators be allowed to install custom scripts
+  into `$CLARA_HOME/bin`?
 
 ## Internal
 
