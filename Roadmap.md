@@ -165,6 +165,15 @@ Provide a new command to set environment variables from the shell:
 This environment variable should be available to all commands
 that run from the shell.
 
+### (Optionally Add echo command to the shell
+
+Useful to print value of environment variables.
+
+    clara> echo $PATH
+
+**TODO:** Should shell variables be also expanded by the shell
+when used as argument in the form `$<variable>`?
+
 ### (Optionally) Support running scripts/binaries from the shell
 
 It should be possible to run binaries directly from the shell.
@@ -187,6 +196,14 @@ It could be read from Markdown files.
 
 A "workflow" main help page could also be useful
 as an overview that describes how to use the shell.
+
+### (Optionally) Support pipe (`|`) operator to combine commands
+
+For example:
+
+    clara> show dpeLog | grep Reader
+
+No idea if this is feasible.
 
 
 ## Orchestrator
