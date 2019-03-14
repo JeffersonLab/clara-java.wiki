@@ -1,4 +1,6 @@
-## Plugins should provide info file about their services
+## Plugins/services
+
+### Plugins should provide info file about their services
 
 The `services.yaml` file currently requires the user to know
 the actual classpath/library of the service
@@ -81,7 +83,9 @@ but currently there is not specific layout for single services.
 **TODO:** `info.yaml` should list plugin-provided orchestrators too?
 
 
-## Finish clara-shell API to add custom Java-based commands
+## CLARA Shell
+
+### Finish API to add custom Java-based commands
 
 The main idea of implementing the shell in Java was to support extensibility.
 Plugins should be able to add custom Java-base commands and custom variables.
@@ -206,7 +210,7 @@ For example:
 No idea if this is feasible.
 
 
-## Orchestrator
+## Standard Orchestrator
 
 ### Improve support for declaring multi-DPE applications
 
@@ -321,7 +325,9 @@ This information could be obtained automatically if each service provides
 its own `<engine>.yaml` info file with the list of supported data-types.
 
 
-## Use isolated classloaders to load plugin/services
+## Internal
+
+### Use isolated classloaders to load plugin/services
 
 Currently the entire class loading is handled
 by using the same classpath for CLARA and all plugins/services,
