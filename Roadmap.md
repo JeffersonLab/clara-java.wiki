@@ -52,7 +52,15 @@ plugin:
 
 **TODO:** Should this list of services be separated into sections?
 
-This frees the user to know the details about the services
+**TODO:** If `<engine>.yaml` specification files are used,
+then what this list should contain? Paths to the spec files of each service?
+
+**TODO:** If we enforce a layout like single services per-folder:
+`<plugin>/services/<service>`, then the spec files can be obtained from
+`<plugin>/services/<service>/info.yaml`
+and the plugin info file is not necessary?
+
+This plugin info file frees the user to know the details about the services
 and allow them to use just their registration names
 to compose an application:
 
@@ -78,11 +86,64 @@ by using the information provided by the plugin itself.
 The language information should be provided by the `info.yaml` file,
 but it is also useful that the language is stated clearly in the `services.yaml`.
 
+**TODO:** How to differentiate between services of the same name that are
+provided by different plugins? By the classpath? By the plugin name?
+
 **TODO:** Services installed individually (i.e. not part of a plugin)
 should also provide some kind of `info.yaml` file,
 but currently there is not specific layout for single services.
 
 **TODO:** `info.yaml` should list plugin-provided orchestrators too?
+
+### Services should provide info file with their metadata
+
+Currently, the service metadata is provided programmatically
+through the `Engine` interface.
+But this limits the access to that information to deployed services only.
+There is no way to show the meta data of installed-but-not-deployed
+(i.e. available) services.
+
+Services should provide a YAML specification file with their metadata.
+This file can then be parsed when service is created, in order to
+get the return data for each of the `Engine` interface methods.
+
+The [`EngineSpecification`](https://github.com/JeffersonLab/clara-java/blob/master/src/org/jlab/clara/engine/EngineSpecification.java)
+class is available to services developers to use an specification file.
+The [`AbstractService`](https://github.com/JeffersonLab/clara-java/blob/master/src/org/jlab/clara/std/services/AbstractService.java)
+base class in the CLARA standard library already provides this functionality.
+For `ServiceA`, a `ServiceA.yaml` resource must exist,
+which will be then loaded and parsed automatically.
+
+The specification file should at least contain the following fields:
+
+``` yaml
+---
+name: EvioToEvioReader
+engine: org.jlab.clas.std.services.convertors.EvioToEvioReader
+type: java
+
+author: Sebastián Mancilla
+email: smancill@jlab.org
+
+version: 1.4
+description:
+  Reads EVIO events from a file.
+
+  Returns a new event on each request or an error if there was some problem.
+```
+
+The [clasrec-io services](https://github.com/JeffersonLab/clasrec-io/blob/master/src/main/resources/org/jlab/clas/std/services/convertors/)
+already use an experimental version of this spec file.
+
+**TODO:** Complete the specification format.
+
+**TODO:** The `EngineSpecification` file requires the spec file to be located
+as a resource.
+If we enforce a layout of service per-folder, `<plugin>/services/<service>`,
+then it should try first `$CLARA_PLUGINS/**/services/<service>/info.yaml`
+
+**TODO:** The *description* may contain extended markup format, like Markdown.
+It can be then shown as HTML in some graphical interface instead of plain text.
 
 
 ## CLARA Shell
@@ -120,6 +181,17 @@ the first time the command is used?
 **TODO:** Register commands and variables directly from the YAML.
 
 **TODO:** Test launching GUIs apps.
+
+### Provide information about available services
+
+If services specs files are supported, then all the information about services
+is accessible offline (instead of only for deployed services).
+
+The shell should contain commands to query and show available services.
+This information can be parsed from the different plugin and services info
+YAML files.
+
+**TODO:** Design these commands.
 
 ### Improve displaying shell variables
 
