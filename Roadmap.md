@@ -245,7 +245,7 @@ Provide a new command to set environment variables from the shell:
 This environment variable should be available to all commands
 that run from the shell.
 
-### (Optionally Add echo command to the shell
+### (Optionally) Add echo command to the shell
 
 Useful to print value of environment variables.
 
@@ -328,7 +328,7 @@ This could be used for:
   instead of all services of a given language in a single DPE.
 
   Not sure how to declare this.
-  For example, deploy *ServiceA* in Java DPE 1 and *Service B* in Java DPE 2.
+  For example, deploy *ServiceA* in Java DPE 1 and *ServiceB* in Java DPE 2.
   How to identify the DPEs?
   The orchestrator will be listening for their alive messages.
   Should it just wait until two Java DPEs in a given node send their reports,
@@ -363,7 +363,7 @@ This string should be a valid CLARA composition.
 - If a composition block is defined, then the orchestrator should not generate
   any kind of automatic composition from the services section.
 
-  This is, for example, the *monitoring* chain should be now set explicitly
+  For example, the *monitoring* chain should be now set explicitly
   in the composition, along with the *data-processing* chain.
 
 - The string is not the final composition. Services placeholders should be
@@ -392,6 +392,10 @@ then the current in-development format should be used to parse the file
 and no new features should be allowed
 unless the version is present.
 
+### Multi-Loop reconstruction with DPE-side orchestration
+
+WIP
+
 ### (Optionally) Stop requiring a list of data-types in the YAML file
 
 It forces the user to know more details about the services,
@@ -399,10 +403,6 @@ and adds more complexity when creating the `services.yaml` file.
 
 This information could be obtained automatically if each service provides
 its own `<engine>.yaml` info file with the list of supported data-types.
-
-### Multi-Loop reconstruction with DPE-side orchestration
-
-WIP
 
 ### User-defined orchestrators
 
@@ -421,7 +421,7 @@ Currently the entire class loading is handled
 by using the same classpath for CLARA and all plugins/services,
 which is roughly like this:
 
-    <clara>:<plugin1>:<pluginB>:...:<services>
+    <clara>:<plugin1>:<plugin2>:...:<services>
 
 This creates all sort of problems when multiple plugins are involved and
 different versions of dependencies are required.
