@@ -290,6 +290,15 @@ No idea if this is feasible.
 
 ## Standard Orchestrator
 
+### Finish error handling
+
+WIP.
+
+**VERY IMPORTANT**.
+
+Most of errors just make the orchestrator exit
+instead of continuing working with the next file in the queue
+
 ### Improve support for declaring multi-DPE applications
 
 The standard orchestrator only supports multi-DPE applications in the form of
@@ -484,7 +493,7 @@ services.
 
 WIP.
 
-**Very important**.
+**VERY IMPORTANT**.
 
 ### Improve service logging
 
