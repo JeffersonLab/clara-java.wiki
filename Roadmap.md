@@ -1,4 +1,4 @@
-List of features to be completed for CLARA 4.4/5.x
+(Work in progress) List of features to be completed for CLARA 4.4/5.x
 
 ## Plugins/services
 
