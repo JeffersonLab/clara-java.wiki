@@ -491,7 +491,7 @@ services.
 
 ### Improve execution scheduler
 
-WIP.
+WIP
 
 **VERY IMPORTANT**.
 
